@@ -159,9 +159,12 @@
 
   function openDownloadModal(program) {
     if (!dlModal || !program) return;
-    const rawUrl = program.download && program.download.url ? program.download.url : "#";
+    const dl = program.download || {};
+    const rawUrl = dl.url || "#";
     const directUrl = resolveDirectDownloadUrl(rawUrl);
-    const previewUrl = resolveDrivePreviewUrl(rawUrl);
+    const fallbackSource = dl.fallbackUrl || rawUrl;
+    const previewUrl = resolveDrivePreviewUrl(fallbackSource);
+    const hasDriveFallback = Boolean(extractGoogleDriveId(fallbackSource));
     const waUrl = buildWhatsAppShareUrl(program, directUrl);
     const onMobile = isMobileDevice();
 
@@ -176,7 +179,7 @@
     if (dlMobileForceDownload) dlMobileForceDownload.href = directUrl;
     if (dlDriveFallback) {
       dlDriveFallback.href = previewUrl;
-      dlDriveFallback.hidden = !extractGoogleDriveId(rawUrl);
+      dlDriveFallback.hidden = !hasDriveFallback;
     }
 
     if (onMobile) {
@@ -612,7 +615,7 @@
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                ${mobileDownload ? "تحميل نسخة الكمبيوتر (.zip)" : "تحميل المجلد المضغوط (.zip)"}
+                ${mobileDownload ? `تحميل نسخة الكمبيوتر (.${escapeHtml(downloadFormat.toLowerCase())})` : `تحميل المجلد المضغوط (.${escapeHtml(downloadFormat.toLowerCase())})`}
               </a>
               ${mobileDownloadHtml}
             </div>
