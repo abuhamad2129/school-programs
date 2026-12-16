@@ -193,7 +193,12 @@
       if (dlMobileWebAlt) {
         const hasMobileWeb = Boolean(program.mobileDownload && program.mobileDownload.url);
         dlMobileWebAlt.hidden = !hasMobileWeb;
-        if (hasMobileWeb) dlMobileWebAlt.href = program.mobileDownload.url;
+        dlMobileWebAlt.style.display = hasMobileWeb ? "" : "none";
+        if (hasMobileWeb) {
+          dlMobileWebAlt.href = program.mobileDownload.url;
+        } else {
+          dlMobileWebAlt.removeAttribute("href");
+        }
       }
 
       dlModal.hidden = false;
