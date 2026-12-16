@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البرامج المدرسية</title>
+  <meta
+    name="description"
+    content="بوابة البرامج المدرسية: قائمة البرامج على اليمين، وعند اختيار أي برنامج تظهر صفحته الخاصة بالصور والشرح وزر تحميل المجلد المضغوط."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="portal-body">
+  <!-- الشريط العلوي -->
+  <header class="site-header">
+    <div class="portal-header-inner">
+      <div class="header-start">
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="فتح قائمة البرامج"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 6h16" />
+            <path d="M4 12h16" />
+            <path d="M4 18h16" />
+          </svg>
+          <span>قائمة البرامج</span>
+        </button>
+
+        <a href="index.html" class="brand" data-select-home aria-label="البرامج المدرسية">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="12" rx="2" />
+              <path d="M8 20h8" />
+              <path d="M12 16v4" />
+              <path d="M7 9h4" />
+              <path d="M7 12h2" />
+              <circle cx="15.5" cy="10.5" r="2" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong id="header-title">البرامج المدرسية</strong>
+            <small>اختر البرنامج من القائمة اليمنى للاستعراض والتحميل</small>
+          </span>
+        </a>
+      </div>
+
+      <span class="count-pill" id="programs-count-pill">15 برنامجاً</span>
+    </div>
+  </header>
+
+  <!-- خلفية إغلاق القائمة في الجوال -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+  <!-- الهيكل الرئيسي: قائمة البرامج على اليمين + صفحة البرنامج على اليسار -->
+  <div class="portal-shell">
+    <!-- القائمة اليمنى للبرامج -->
+    <aside id="programs-sidebar" class="programs-sidebar" aria-label="قائمة البرامج المدرسية">
+      <div class="sidebar-head">
+        <div>
+          <h2>قائمة البرامج</h2>
+          <p id="sidebar-subtitle">اضغط على أي برنامج لفتح صفحته</p>
+        </div>
+        <button type="button" id="close-sidebar-btn" class="sidebar-close-btn" aria-label="إغلاق القائمة">
+          ✕
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          id="program-search"
+          placeholder="بحث سريع في البرامج..."
+          autocomplete="off"
+        />
+      </div>
+
+      <nav id="sidebar-programs-list" class="sidebar-list" aria-label="جميع البرامج المدرسية">
+        <!-- يتم توليد عناصر القائمة هنا عبر js/app.js -->
+      </nav>
+    </aside>
+
+    <!-- مساحة عرض صفحة البرنامج المختار -->
+    <main id="top" class="portal-content">
+      <div id="program-detail-root">
+        <!-- يتم عرض صفحة البرنامج المختار هنا (الصور + الشرح + المميزات + التعليمات + التحميل) -->
+      </div>
+
+      <nav id="program-pager" class="program-pager" aria-label="التنقل بين البرامج" hidden></nav>
+
+      <footer class="portal-footer">
+        <p id="footer-text">مكتبة البرامج المدرسية — برمجة أبو حمد</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- عارض الصور المكبر (Lightbox) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="معاينة صورة البرنامج" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-content">
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+        <div class="lightbox-top-actions">
+          <button type="button" id="lightbox-zoom-toggle" class="lightbox-zoom-toggle">
+            الحجم الكامل 100%
+          </button>
+          <button type="button" class="lightbox-close" data-close-lightbox aria-label="إغلاق المعاينة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="الصورة السابقة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+
+        <figure class="lightbox-figure">
+          <img id="lightbox-image" src="" alt="" />
+          <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="الصورة التالية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة التحميل الاحترافية -->
+  <div id="download-modal" class="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title" hidden>
+    <div class="dl-modal-backdrop" data-close-dl-modal></div>
+    <div class="dl-modal-card">
+      <div class="dl-modal-header">
+        <div class="dl-modal-brand">
+          <div class="dl-icon-ring" id="dl-icon-ring" aria-hidden="true">
+            <svg class="dl-svg-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <svg class="dl-svg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <div>
+            <span class="dl-modal-kicker">التحميل المباشر — برمجة أبو حمد</span>
+            <h2 id="dl-modal-title">جارٍ تحميل البرنامج</h2>
+          </div>
+        </div>
+        <button type="button" class="dl-modal-close" data-close-dl-modal aria-label="إغلاق نافذة التحميل">
+          ✕
+        </button>
+      </div>
+
+      <div class="dl-modal-body">
+        <!-- قسم الكمبيوتر الشخصي -->
+        <div id="dl-desktop-view" class="dl-view-stack">
+          <div class="dl-status-box" id="dl-status-box">
+            <div class="dl-status-row">
+              <span id="dl-status-text">جارٍ تجهيز الملف وبدء التحميل المباشر تلقائياً...</span>
+              <span id="dl-modal-price" class="dl-modal-price"></span>
+            </div>
+            <div class="dl-progress-track" aria-hidden="true">
+              <div class="dl-progress-bar" id="dl-progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="dl-saveas-tip">
+            <strong>لاختيار مجلد الحفظ على جهازك:</strong>
+            انقر بزر الفأرة الأيمن على زر <strong>«بدء التحميل المباشر الآن»</strong> أدناه واختر
+            <strong>«حفظ الرابط باسم / Save link as»</strong> (أو فعّل خيار «السؤال عن مكان حفظ كل ملف قبل التنزيل» في إعدادات المتصفح).
+          </div>
+
+          <div class="dl-steps-box">
+            <h3>بعد اكتمال التنزيل في متصفحك:</h3>
+            <ol class="dl-steps-list">
+              <li>
+                <span class="dl-step-num">1</span>
+                <div class="dl-step-text">افتح الملف المضغوط من المجلد الذي اخترته أو مجلد <strong>التنزيلات (Downloads)</strong>.</div>
+              </li>
+              <li>
+                <span class="dl-step-num">2</span>
+                <div class="dl-step-text">فك الضغط إلى مجلد مستقل (باستخدام <strong>WinRAR</strong> أو <strong>7-Zip</strong> أو «استخراج الكل»).</div>
+              </li>
+              <li>
+                <span class="dl-step-num">3</span>
+                <div class="dl-step-text">افتح المجلد وشغّل ملف البرنامج الرئيسي مباشرة.</div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="dl-modal-actions">
+            <a id="dl-direct-retry" class="btn-download" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              بدء التحميل المباشر الآن
+            </a>
+            <div class="dl-secondary-row">
+              <a id="dl-whatsapp-desktop" class="dl-wa-inline-link" href="#" target="_blank" rel="noopener noreferrer">
+                إرسال عبر واتساب ↗
+              </a>
+              <a id="dl-drive-fallback" class="dl-alt-link" href="#" target="_blank" rel="noopener noreferrer">
+                رابط بديل (Google Drive) ↗
+              </a>
+              <button type="button" class="dl-close-text-btn" data-close-dl-modal>إغلاق</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- قسم الجوال: تنبيه أن البرنامج يعمل على الكمبيوتر + إرسال المجلد عبر واتساب -->
+        <div id="dl-mobile-view" class="dl-view-stack" hidden>
+          <div class="dl-mobile-alert">
+            <div class="dl-mobile-alert-head">
+              <span class="dl-pc-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8" /><path d="M12 17v4" />
+                </svg>
+              </span>
+              <div>
+                <strong>هذا البرنامج يعمل على الكمبيوتر الشخصي (Windows)</strong>
+                <span id="dl-mobile-price" class="dl-modal-price"></span>
+              </div>
+            </div>
+            <p>
+              أنت تتصفح الصفحة الآن من الجوال؛ لتشغيل البرنامج بشكل صحيح على الكمبيوتر، يمكنك إرسال رابط تحميل المجلد المضغوط عبر <strong>واتساب</strong> لنفسك أو لجهازك، ثم فتحه وتحميله على الكمبيوتر بسهولة.
+            </p>
+          </div>
+
+          <div class="dl-modal-actions">
+            <a id="dl-whatsapp-mobile" class="btn-download btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+              </svg>
+              إرسال رابط التحميل المباشر عبر واتساب
+            </a>
+
+            <a id="dl-mobile-web-alt" class="btn-download btn-download-mobile" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <path d="M11 18h2" />
+              </svg>
+              تتوفر نسخة للجوال — افتحها الآن
+            </a>
+
+            <div class="dl-secondary-row">
+              <a id="dl-mobile-force-download" class="dl-alt-link" href="#">
+                تحميل الملف على الجوال على أي حال
+              </a>
+              <button type="button" class="dl-close-text-btn" data-close-dl-modal>إغلاق</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ملف البيانات الثابت ثم منطق العرض -->
+  <script src="data/programs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
