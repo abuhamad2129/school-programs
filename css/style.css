@@ -220,6 +220,85 @@ input:focus-visible {
   text-overflow: ellipsis;
 }
 
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.header-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.44rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-bright) 100%);
+  color: #ffffff;
+  border: 1.5px solid #6ee7b7;
+  border-bottom: 3px solid #022c22;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(6, 95, 70, 0.42);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.header-wa-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 8px 18px rgba(6, 95, 70, 0.55);
+}
+
+.header-wa-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.header-wa-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.header-wa-btn strong {
+  color: #ecfdf5;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.mobile-wa-bar {
+  display: none;
+  background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-dark) 100%);
+  border-top: 1px solid rgba(110, 231, 183, 0.35);
+}
+
+.mobile-wa-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mobile-wa-bar svg {
+  width: 17px;
+  height: 17px;
+  color: #6ee7b7;
+  flex-shrink: 0;
+}
+
+.mobile-wa-bar strong {
+  color: #a7f3d0;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
 .count-pill {
   padding: 0.38rem 0.95rem;
   border-radius: var(--radius-pill);
@@ -1077,6 +1156,64 @@ input:focus-visible {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
+}
+
+/* بطاقة الرقم السري للبرنامج (2129) */
+.program-password-box {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.68rem 1rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1.5px solid var(--emerald-main);
+  box-shadow: 0 4px 12px rgba(6, 95, 70, 0.14);
+  margin-top: 0.15rem;
+}
+
+.password-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--emerald-dark);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.password-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.password-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.6;
+}
+
+.password-code {
+  display: inline-block;
+  padding: 0.12rem 0.65rem;
+  border-radius: 8px;
+  background: var(--navy-deep);
+  color: #ffffff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.password-text small {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--emerald-deep);
 }
 
 .download-box {
@@ -2006,6 +2143,14 @@ input:focus-visible {
 }
 
 @media (max-width: 900px) {
+  .header-wa-btn {
+    display: none;
+  }
+
+  .mobile-wa-bar {
+    display: block;
+  }
+
   .mobile-menu-btn {
     display: inline-flex;
   }

@@ -541,6 +541,21 @@
         </div>`
       : "";
 
+    const passwordNoticeHtml = `
+      <div class="program-password-box" role="note" aria-label="الرقم السري للبرنامج">
+        <span class="password-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2.5" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </span>
+        <div class="password-text">
+          <span>الرقم السري للبرنامج:</span>
+          <strong class="password-code" dir="ltr">2129</strong>
+          <small>— ويمكنك تغييره من الإعدادات</small>
+        </div>
+      </div>`;
+
     const mobileDownloadHtml = mobileDownload
       ? `<div class="mobile-download-divider"></div>
         <div class="download-info">
@@ -590,6 +605,7 @@
               <p class="program-summary">${escapeHtml(program.summary)}</p>
 
               ${priceBadgeHtml}
+              ${passwordNoticeHtml}
             </div>
 
             <div class="download-box">
