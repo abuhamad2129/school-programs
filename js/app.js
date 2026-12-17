@@ -53,21 +53,37 @@
   let dlReadyTimer = null;
 
   const HOME_ID = "home";
-  const COUNTER_NAMESPACE = "abuhamad2129-school-programs";
+  const COUNTER_API_BASE = "https://countapi.mileshilliard.com/api/v1";
+  const COUNTER_PREFIX = "abuhamad2129-sp-";
+  const trackedInFlight = new Set();
 
   function trackCounterOnce(key) {
     if (!/^https?:\/\//i.test(window.location.protocol)) return;
-    const storageKey = `abuhamad_tracked_${key}`;
+    if (trackedInFlight.has(key)) return;
+    const storageKey = `abuhamad_v2_tracked_${key}`;
     try {
       if (window.sessionStorage && window.sessionStorage.getItem(storageKey)) return;
-      if (window.sessionStorage) window.sessionStorage.setItem(storageKey, "1");
     } catch (_err) {
       // تجاهل قيود التخزين في التصفح الخاص
     }
-    fetch(`https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${encodeURIComponent(key)}`, {
+    trackedInFlight.add(key);
+    const fullKey = `${COUNTER_PREFIX}${key}`;
+    fetch(`${COUNTER_API_BASE}/hit/${encodeURIComponent(fullKey)}`, {
       method: "GET",
-      mode: "cors"
-    }).catch(() => {});
+      mode: "cors",
+      cache: "no-store"
+    })
+      .then((resp) => {
+        if (!resp.ok) throw new Error(`Counter HTTP ${resp.status}`);
+        try {
+          if (window.sessionStorage) window.sessionStorage.setItem(storageKey, "1");
+        } catch (_err) {
+          // تجاهل قيود التخزين في التصفح الخاص
+        }
+      })
+      .catch(() => {
+        trackedInFlight.delete(key);
+      });
   }
 
   const state = {

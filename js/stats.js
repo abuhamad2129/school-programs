@@ -8,7 +8,8 @@
   "use strict";
 
   const REPO_RELEASES_API = "https://api.github.com/repos/abuhamad2129/school-programs/releases";
-  const COUNTER_NAMESPACE = "abuhamad2129-school-programs";
+  const COUNTER_API_BASE = "https://countapi.mileshilliard.com/api/v1";
+  const COUNTER_PREFIX = "abuhamad2129-sp-";
   const programs = Array.isArray(window.SCHOOL_PROGRAMS) ? window.SCHOOL_PROGRAMS : [];
 
   const lastUpdatedLabel = document.getElementById("last-updated-label");
@@ -39,16 +40,33 @@
 
   async function readCounterValue(key) {
     try {
+      const fullKey = `${COUNTER_PREFIX}${key}`;
       const resp = await fetch(
-        `https://abacus.jasoncameron.dev/get/${COUNTER_NAMESPACE}/${encodeURIComponent(key)}`,
+        `${COUNTER_API_BASE}/get/${encodeURIComponent(fullKey)}`,
         { method: "GET", mode: "cors", cache: "no-store" }
       );
-      if (!resp.ok) return 0;
+      if (resp.status === 404) {
+        return { ok: true, value: 0 };
+      }
+      if (!resp.ok) {
+        return { ok: false, value: 0 };
+      }
       const data = await resp.json();
-      return Number(data && data.value ? data.value : 0);
+      const val = Number(data && data.value !== undefined ? data.value : 0);
+      return { ok: true, value: Number.isFinite(val) ? val : 0 };
     } catch (_err) {
-      return 0;
+      return { ok: false, value: 0 };
     }
+  }
+
+  async function readCountersInBatches(keys, batchSize) {
+    const results = [];
+    for (let i = 0; i < keys.length; i += batchSize) {
+      const slice = keys.slice(i, i + batchSize);
+      const batch = await Promise.all(slice.map((k) => readCounterValue(k)));
+      results.push(...batch);
+    }
+    return results;
   }
 
   async function fetchGitHubDownloadsMap() {
@@ -134,27 +152,34 @@
     }
 
     try {
-      const [downloadsMap, siteVisits, viewsList] = await Promise.all([
+      const counterKeys = ["site-visits", ...programs.map((p) => `view-${p.id}`)];
+      const [downloadsMap, counterResults] = await Promise.all([
         fetchGitHubDownloadsMap().catch(() => ({})),
-        readCounterValue("site-visits"),
-        Promise.all(programs.map((p) => readCounterValue(`view-${p.id}`)))
+        readCountersInBatches(counterKeys, 5)
       ]);
 
-      state.siteVisits = siteVisits;
+      const siteVisitsRes = counterResults[0] || { ok: false, value: 0 };
+      const viewsResList = counterResults.slice(1);
+      const anyCounterFailed = counterResults.some((r) => !r.ok);
+
+      state.siteVisits = siteVisitsRes.value;
       state.rows = programs.map((p, idx) => ({
         id: p.id,
         number: p.number || idx + 1,
         title: p.title,
         price: p.price || "",
         downloads: Number(downloadsMap[p.id] || 0),
-        views: Number(viewsList[idx] || 0)
+        views: Number((viewsResList[idx] && viewsResList[idx].value) || 0)
       }));
 
       renderKpis();
       renderTable();
 
       const now = new Date();
-      lastUpdatedLabel.textContent = `آخر تحديث: ${now.toLocaleDateString("ar-SA")} — ${now.toLocaleTimeString("ar-SA")}`;
+      const timeStamp = `${now.toLocaleDateString("ar-SA")} — ${now.toLocaleTimeString("ar-SA")}`;
+      lastUpdatedLabel.textContent = anyCounterFailed
+        ? `آخر تحديث: ${timeStamp} (تعذّر قراءة بعض عدّادات الزيارات مؤقتاً — أعد التحديث بعد لحظات)`
+        : `آخر تحديث: ${timeStamp}`;
     } catch (err) {
       console.error(err);
       lastUpdatedLabel.textContent = "تعذر الاتصال مؤقتاً بخادم الإحصائيات — أعد المحاولة بعد قليل.";
