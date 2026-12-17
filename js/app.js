@@ -53,6 +53,22 @@
   let dlReadyTimer = null;
 
   const HOME_ID = "home";
+  const COUNTER_NAMESPACE = "abuhamad2129-school-programs";
+
+  function trackCounterOnce(key) {
+    if (!/^https?:\/\//i.test(window.location.protocol)) return;
+    const storageKey = `abuhamad_tracked_${key}`;
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem(storageKey)) return;
+      if (window.sessionStorage) window.sessionStorage.setItem(storageKey, "1");
+    } catch (_err) {
+      // تجاهل قيود التخزين في التصفح الخاص
+    }
+    fetch(`https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${encodeURIComponent(key)}`, {
+      method: "GET",
+      mode: "cors"
+    }).catch(() => {});
+  }
 
   const state = {
     query: "",
@@ -470,6 +486,7 @@
 
     state.selectedId = program.id;
     state.currentImageIndex = 0;
+    trackCounterOnce(`view-${program.id}`);
 
     document.title = `${program.title} — ${config.siteTitle || "البرامج المدرسية"}`;
 
@@ -973,6 +990,7 @@
 
   function init() {
     applyConfig();
+    trackCounterOnce("site-visits");
     const params = new URLSearchParams(window.location.search);
     const requestedId = params.get("id");
     const matched = programs.find((p) => p.id === requestedId);

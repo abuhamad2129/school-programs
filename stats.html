@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إحصائيات الزيارات والتحميلات — البرامج المدرسية</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css?v=10" />
+  <style>
+    .stats-container {
+      max-width: 1220px;
+      margin: 1.5rem auto 3rem;
+      padding-inline: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .stats-hero {
+      padding: 1.6rem 1.8rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 54%, var(--emerald-dark) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--emerald-bright);
+      box-shadow: 0 14px 34px rgba(6, 95, 70, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .stats-hero h1 {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+    }
+
+    .stats-hero p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--emerald-mint);
+      font-weight: 600;
+    }
+
+    .stats-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .stats-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 11px;
+      border: 1.5px solid #34d399;
+      border-bottom: 3px solid var(--emerald-deep);
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald-bright));
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .stats-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .stats-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .stats-btn.secondary {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+      border-bottom-color: rgba(0, 0, 0, 0.35);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-bottom: 4px solid var(--emerald-dark);
+      border-radius: 16px;
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .kpi-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.25;
+    }
+
+    .kpi-value.emerald {
+      color: var(--emerald-dark);
+    }
+
+    .kpi-value.small-text {
+      font-size: 1.15rem;
+      line-height: 1.45;
+    }
+
+    .kpi-note {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--emerald-deep);
+    }
+
+    .stats-note-banner {
+      padding: 0.85rem 1.15rem;
+      border-radius: 13px;
+      background: var(--emerald-bg);
+      border: 1.5px solid var(--emerald-main);
+      color: var(--text-strong);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.75;
+    }
+
+    .table-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .table-card-head {
+      padding: 1.1rem 1.35rem;
+      border-bottom: 1.5px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      background: var(--bg-subtle);
+    }
+
+    .table-card-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+
+    .sort-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .sort-btn {
+      padding: 0.38rem 0.82rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-medium);
+      background: #ffffff;
+      color: var(--text-strong);
+      font-family: var(--font-display);
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sort-btn.is-active {
+      background: var(--emerald-dark);
+      border-color: var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    .stats-table th {
+      background: var(--navy-mid);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-align: right;
+      padding: 0.85rem 1rem;
+      white-space: nowrap;
+    }
+
+    .stats-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-body);
+      vertical-align: middle;
+    }
+
+    .stats-table tbody tr:hover {
+      background: var(--emerald-bg);
+    }
+
+    .rank-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--navy-mid);
+      color: var(--emerald-mint);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .rank-badge.top {
+      background: var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    .dl-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 150px;
+    }
+
+    .dl-bar-track {
+      flex: 1;
+      height: 9px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .dl-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--emerald-deep), var(--emerald-light));
+    }
+
+    .count-strong {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      min-width: 34px;
+      text-align: center;
+    }
+
+    .views-pill {
+      display: inline-block;
+      padding: 0.16rem 0.62rem;
+      border-radius: 999px;
+      background: #e0edff;
+      color: var(--navy-deep);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .stats-status {
+      padding: 1rem 1.35rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-hero {
+        padding: 1.25rem;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .stats-hero-actions,
+      .sort-group {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="portal-header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18" />
+            <path d="M7 15v-4" />
+            <path d="M12 15V7" />
+            <path d="M17 15v-6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>لوحة إحصائيات البرامج المدرسية</strong>
+          <small>صفحة خاصة بالمشرف — برمجة أبو حمد</small>
+        </span>
+      </a>
+      <a href="index.html" class="count-pill">فتح صفحة العملاء ↗</a>
+    </div>
+  </header>
+
+  <main class="stats-container">
+    <section class="stats-hero">
+      <div>
+        <h1>إحصائيات الزيارات والتحميلات المباشرة</h1>
+        <p id="last-updated-label">جارٍ جلب أحدث الإحصائيات المباشرة...</p>
+      </div>
+      <div class="stats-hero-actions">
+        <button type="button" id="refresh-stats-btn" class="stats-btn">تحديث الإحصائيات الآن</button>
+        <button type="button" id="print-stats-btn" class="stats-btn secondary">طباعة التقرير</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="ملخص الإحصائيات">
+      <article class="kpi-card">
+        <span class="kpi-label">إجمالي تحميلات البرامج</span>
+        <strong class="kpi-value emerald" id="kpi-total-downloads">—</strong>
+        <span class="kpi-note">محسوبة بدقة من بداية النشر (GitHub Releases)</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">إجمالي زيارات الصفحة</span>
+        <strong class="kpi-value" id="kpi-total-visits">—</strong>
+        <span class="kpi-note">تُحسب تلقائياً منذ تفعيل عدّاد الزيارات</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">البرنامج الأكثر تحميلاً</span>
+        <strong class="kpi-value small-text emerald" id="kpi-top-program">—</strong>
+        <span class="kpi-note" id="kpi-top-program-count">جارٍ التحليل...</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">إجمالي مشاهدات البرامج</span>
+        <strong class="kpi-value" id="kpi-total-views">—</strong>
+        <span class="kpi-note">عدد فتح صفحات البرامج من تفعيل العدّاد</span>
+      </article>
+    </section>
+
+    <div class="stats-note-banner">
+      <strong>توضيح حول الأرقام:</strong>
+      <strong>عدد التحميلات</strong> لكل برنامج يُجلب مباشرةً من خوادم GitHub Releases ويشمل <strong>جميع التحميلات منذ أول لحظة لنشر الملفات</strong>. أما <strong>عدد الزيارات ومشاهدات البرامج</strong> فيُحسب تلقائياً منذ تفعيل العدّاد في الموقع (بواقع مرة واحدة لكل جلسة تصفّح لمنع التكرار).
+    </div>
+
+    <section class="table-card" aria-label="تفاصيل إحصائيات كل برنامج">
+      <div class="table-card-head">
+        <h2>تفاصيل التحميلات والمشاهدات لكل برنامج (15 برنامجاً)</h2>
+        <div class="sort-group">
+          <button type="button" class="sort-btn is-active" data-sort="downloads">الأكثر تحميلاً</button>
+          <button type="button" class="sort-btn" data-sort="views">الأكثر مشاهدة</button>
+          <button type="button" class="sort-btn" data-sort="number">ترتيب القائمة</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>اسم البرنامج</th>
+              <th>السعر</th>
+              <th>المشاهدات</th>
+              <th>التحميلات (من بداية النشر)</th>
+            </tr>
+          </thead>
+          <tbody id="stats-table-body">
+            <tr>
+              <td colspan="5" style="text-align:center; padding: 2rem;">جارٍ تحميل الإحصائيات...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stats-status">
+        <span id="stats-source-note">مصدر التحميلات: GitHub Releases (v1)</span>
+        <span>مكتبة البرامج المدرسية — برمجة أبو حمد</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/programs.js?v=10"></script>
+  <script src="js/stats.js?v=10"></script>
+</body>
+</html>
