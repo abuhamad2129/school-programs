@@ -57,8 +57,12 @@
   const COUNTER_PREFIX = "abuhamad2129-sp-";
   const trackedInFlight = new Set();
 
+  function isHttpProtocol() {
+    return window.location.protocol === "http:" || window.location.protocol === "https:";
+  }
+
   function trackCounterOnce(key) {
-    if (!/^https?:\/\//i.test(window.location.protocol)) return;
+    if (!isHttpProtocol()) return;
     if (trackedInFlight.has(key)) return;
     const storageKey = `abuhamad_v2_tracked_${key}`;
     try {
@@ -169,7 +173,7 @@
   }
 
   function buildWhatsAppShareUrl(program, directUrl) {
-    const isHostedOnline = /^https?:\/\//i.test(window.location.protocol);
+    const isHostedOnline = isHttpProtocol();
     const pageUrl = isHostedOnline ? window.location.href : "";
     const lines = [
       `📦 *${program.title}*`,
