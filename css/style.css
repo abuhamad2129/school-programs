@@ -1216,6 +1216,123 @@ input:focus-visible {
   color: var(--emerald-deep);
 }
 
+/* ملاحظة الاستفسار ومعرفة آلية العمل والإعداد عبر واتساب في كل برنامج */
+.program-support-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 52%, #ecfdf5 100%);
+  border: 1.5px solid #93c5fd;
+  border-right: 5px solid var(--navy-mid);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.support-note-main {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.support-note-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+  color: var(--emerald-mint);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 5px 14px rgba(9, 23, 46, 0.2);
+}
+
+.support-note-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.support-note-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.support-note-body strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.5;
+}
+
+.support-note-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-body);
+  line-height: 1.65;
+}
+
+.support-note-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-bright) 100%);
+  border: 1.5px solid #34d399;
+  border-bottom: 3px solid var(--emerald-deep);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(6, 95, 70, 0.26);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.support-note-wa-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.support-note-wa-btn b {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+}
+
+.support-note-wa-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 9px 20px rgba(6, 95, 70, 0.34);
+}
+
+.support-note-wa-btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 3px 8px rgba(6, 95, 70, 0.22);
+}
+
+@media (max-width: 640px) {
+  .program-support-note {
+    padding: 0.85rem 0.95rem;
+    gap: 0.75rem;
+  }
+
+  .support-note-wa-btn {
+    width: 100%;
+  }
+}
+
 .download-box {
   margin-top: auto;
   padding: 1.2rem;
