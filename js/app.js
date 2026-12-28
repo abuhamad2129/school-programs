@@ -61,15 +61,38 @@
     return window.location.protocol === "http:" || window.location.protocol === "https:";
   }
 
-  function trackCounterOnce(key) {
-    if (!isHttpProtocol()) return;
-    if (trackedInFlight.has(key)) return;
-    const storageKey = `abuhamad_v2_tracked_${key}`;
+  function hasDeviceTracked(storageKey) {
     try {
-      if (window.sessionStorage && window.sessionStorage.getItem(storageKey)) return;
+      if (window.localStorage && window.localStorage.getItem(storageKey)) return true;
+    } catch (_err) {
+      // تجاهل قيود التخزين الدائم
+    }
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem(storageKey)) return true;
     } catch (_err) {
       // تجاهل قيود التخزين في التصفح الخاص
     }
+    return false;
+  }
+
+  function markDeviceTracked(storageKey) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(storageKey, "1");
+    } catch (_err) {
+      // تجاهل قيود التخزين الدائم
+    }
+    try {
+      if (window.sessionStorage) window.sessionStorage.setItem(storageKey, "1");
+    } catch (_err) {
+      // تجاهل قيود التخزين في التصفح الخاص
+    }
+  }
+
+  function trackCounterOnce(key) {
+    if (!isHttpProtocol()) return;
+    if (trackedInFlight.has(key)) return;
+    const storageKey = `abuhamad_device_tracked_${key}`;
+    if (hasDeviceTracked(storageKey)) return;
     trackedInFlight.add(key);
     const fullKey = `${COUNTER_PREFIX}${key}`;
     fetch(`${COUNTER_API_BASE}/hit/${encodeURIComponent(fullKey)}`, {
@@ -79,11 +102,7 @@
     })
       .then((resp) => {
         if (!resp.ok) throw new Error(`Counter HTTP ${resp.status}`);
-        try {
-          if (window.sessionStorage) window.sessionStorage.setItem(storageKey, "1");
-        } catch (_err) {
-          // تجاهل قيود التخزين في التصفح الخاص
-        }
+        markDeviceTracked(storageKey);
       })
       .catch(() => {
         trackedInFlight.delete(key);

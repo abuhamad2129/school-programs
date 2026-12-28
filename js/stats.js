@@ -19,9 +19,14 @@
   const kpiTopProgramCount = document.getElementById("kpi-top-program-count");
   const kpiTotalViews = document.getElementById("kpi-total-views");
   const tableBody = document.getElementById("stats-table-body");
+  const programsCountLabel = document.getElementById("stats-programs-count");
   const refreshBtn = document.getElementById("refresh-stats-btn");
   const printBtn = document.getElementById("print-stats-btn");
   const sortButtons = document.querySelectorAll("[data-sort]");
+
+  if (programsCountLabel) {
+    programsCountLabel.textContent = `${programs.length} برنامجاً`;
+  }
 
   const state = {
     sortBy: "downloads",
