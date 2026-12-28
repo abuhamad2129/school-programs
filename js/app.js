@@ -427,11 +427,33 @@
               <strong>${programs.length}</strong> برنامجاً مدرسياً متكاملاً
             </span>
             <span class="home-stat-chip">
+              <strong>تجربة مجانية</strong> قبل الاشتراك
+            </span>
+            <span class="home-stat-chip">
               <strong>اشتراك مرة واحدة</strong> مدى الحياة
             </span>
             <span class="home-stat-chip">
               <strong>تحديثات مجانية</strong> عند توفرها
             </span>
+          </div>
+        </section>
+
+        <!-- شريط التجربة قبل الاشتراك المميّز -->
+        <section class="home-trial-banner" aria-label="إمكانية تجربة جميع البرامج قبل الاشتراك">
+          <div class="home-trial-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <div class="home-trial-content">
+            <div class="home-trial-head">
+              <span class="home-trial-tag">تجربة قبل الاشتراك</span>
+              <h2>جرّب أي برنامج بنفسك قبل الاشتراك!</h2>
+            </div>
+            <p>
+              جميع البرامج متاحة للتجربة على جهازك قبل الاشتراك؛ حمّل البرنامج، استعرض واجهاته، وجرّب مميزاته بنفسك لتطمئن تماماً إلى جودته وملاءمته لعملك المدرسي بكل ثقة ووضوح.
+            </p>
           </div>
         </section>
 
@@ -582,6 +604,13 @@
             </svg>
             <span class="price-label">سعر البرنامج:</span>
             <strong class="price-value">${escapeHtml(program.price)}</strong>
+          </span>
+          <span class="trial-avail-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            متاح للتجربة قبل الاشتراك
           </span>
           ${
             mobileDownload
