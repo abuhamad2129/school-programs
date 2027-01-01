@@ -292,9 +292,9 @@ window.SCHOOL_PROGRAMS = [
       "استورد بيانات الطلاب من نظام «نور» وأضف المعلمين والمنسوبين وقواعد التميّز، ثم أرسل تطبيق الجوال للمعلمين وأولياء الأمور وابدأ التقييم الفوري وعرض شاشة فرسان التميّز."
     ],
     "download": {
-      "url": "https://github.com/abuhamad2129/school-programs/releases/download/v1/climb-to-summit.7z",
+      "url": "https://github.com/abuhamad2129/school-programs/releases/download/v1/climb-to-summit.7z.7z",
       "fileName": "برنامج الصعود للقمة (.7z)",
-      "fileSize": "نسخة الكمبيوتر + تطبيقات الجوال • تحميل مباشر فوري",
+      "fileSize": "76.8 ميجابايت • تحميل مباشر فوري",
       "format": "7Z"
     }
   },
