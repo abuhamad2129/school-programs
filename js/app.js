@@ -379,6 +379,7 @@
           >
             <span class="sidebar-num">${escapeHtml(num)}</span>
             <span class="sidebar-item-title">${escapeHtml(program.title)}</span>
+            ${program.isNew ? `<span class="sidebar-new-badge">جديد</span>` : ""}
             <svg class="sidebar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
@@ -394,6 +395,38 @@
     document.title = `${config.siteTitle || "البرامج المدرسية"} — الرئيسية`;
     programPager.hidden = true;
 
+    const newPrograms = programs.filter((p) => p.isNew);
+    const newProgramsBannerHtml =
+      newPrograms.length > 0
+        ? `<!-- تنويه البرامج الجديدة المضافة حديثاً -->
+        <section class="home-new-banner" aria-label="برامج جديدة تمت إضافتها حديثاً">
+          <div class="home-new-head">
+            <span class="home-new-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3Z" />
+              </svg>
+              جديد المكتبة
+            </span>
+            <h2>تمّت إضافة برامج جديدة ومطوّرة إلى المكتبة!</h2>
+          </div>
+          <p class="home-new-desc">
+            نُحدّث المكتبة باستمرار بإصدارات وبرامج مدرسية مبتكرة؛ استعرض أحدث البرامج المضافة حديثاً مباشرةً من هنا:
+          </p>
+          <div class="home-new-links">
+            ${newPrograms
+              .map(
+                (np) => `
+              <button type="button" class="home-new-chip" data-select-program="${escapeHtml(np.id)}">
+                <span class="home-new-chip-tag">جديد</span>
+                <strong>${escapeHtml(np.title)}</strong>
+                <span class="home-new-chip-arrow">←</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </section>`
+        : "";
+
     const quickCatalogHtml = programs
       .map((p) => {
         const num = String(p.number || programs.indexOf(p) + 1).padStart(2, "0");
@@ -403,6 +436,7 @@
             <div class="home-tile-top">
               <span class="home-tile-num">${escapeHtml(num)}</span>
               <div class="home-tile-badges">
+                ${p.isNew ? `<span class="home-tile-new">جديد</span>` : ""}
                 ${hasMobile ? `<span class="home-tile-mobile">نسخة جوال</span>` : ""}
                 ${p.price ? `<span class="home-tile-price">${escapeHtml(p.price)}</span>` : ""}
               </div>
@@ -437,6 +471,8 @@
             </span>
           </div>
         </section>
+
+        ${newProgramsBannerHtml}
 
         <!-- شريط التجربة قبل الاشتراك المميّز -->
         <section class="home-trial-banner" aria-label="إمكانية تجربة جميع البرامج قبل الاشتراك">
